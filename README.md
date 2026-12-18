@@ -61,8 +61,15 @@ STAFF_PASSWORD=123 PORT=3000 npm start
 - HTTP, validation, business-rule, security and persistence evidence: `npm.cmd run evidence`.
   It runs real requests against a temporary database and writes `evidence/<area>/results.md`.
 - UI evidence (screenshots and written checks for each user journey): `evidence/ui/`.
+- Diagnosis: `evidence/diagnosis/` (one fixed defect with before/after, one insufficient-evidence case).
+- Open defects and next actions: `evidence/quality/OPEN_DEFECTS.md`.
+- Demo script: `DEMO_SCRIPT.md`.
 
 The password `123` is for the demo only. Use a strong password for anything beyond local marking.
+
+## Sample data and schema
+`npm run seed` adds four sample bookings through the API. The `bookings` table is created automatically by
+`server.js` on first start (id, name, email, pet, pet_type, service, date, notes, status, note, created).
 
 ## User journeys
 1. J1 (staff): search bookings by pet, service or notes; filter by status.
