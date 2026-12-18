@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Book grooming, vet checkups, boarding and training for your pet.">
+<title>PetCareHub · Grooming, vet checkups, boarding and training</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking form</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="PetCareHub home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12"/>
+        <ellipse cx="20" cy="25.5" rx="7.2" ry="6.2"/>
+        <ellipse cx="11.2" cy="17.5" rx="2.9" ry="3.6" transform="rotate(-20 11.2 17.5)"/>
+        <ellipse cx="16.6" cy="11.6" rx="2.9" ry="3.8" transform="rotate(-6 16.6 11.6)"/>
+        <ellipse cx="23.4" cy="11.6" rx="2.9" ry="3.8" transform="rotate(6 23.4 11.6)"/>
+        <ellipse cx="28.8" cy="17.5" rx="2.9" ry="3.6" transform="rotate(20 28.8 17.5)"/>
+      </svg>
+      <span>PetCare<em>Hub</em></span>
+    </a>
+    <nav class="nav public-only" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a class="nav-cta" href="#staff">Staff sign in</a>
+    </nav>
+    <p class="staff-only head-badge">Staff workspace</p>
+  </div>
+</header>
+
+<main id="top" class="wrap page">
+
+  <section id="staff-area" class="dashboard" aria-labelledby="dash-title" hidden>
+    <div class="dash-head">
+      <div>
+        <p class="eyebrow">Manage requests</p>
+        <h1 id="dash-title">Bookings</h1>
+      </div>
+      <p id="summary" aria-live="polite"></p>
+    </div>
+    <ul id="stats" class="stats" aria-label="Booking counts"></ul>
+    <form id="filters" class="toolbar" role="search">
+      <label class="grow">Search <input name="q" type="search" placeholder="Pet, service or notes"></label>
+      <label>Status
+        <select name="status"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Completed</option></select>
+      </label>
+      <button class="btn btn-ink">Apply filters</button>
+    </form>
+    <ul id="list" class="bookings"></ul>
+  </section>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy public-only">
+      <p class="eyebrow">Grooming · Vet checkups · Boarding · Training</p>
+      <h1 id="hero-title">Good care for your pet, <span class="ink-accent">booked in a minute.</span></h1>
+      <p class="lede">Tell us who’s coming in and when. Our team checks every request by hand, confirms it with you, and keeps a short note of the visit once it’s done.</p>
+      <ol class="journey" aria-label="What happens after you book">
+        <li><span class="step-n">1</span><div><strong>Pending</strong><p>You send a request and get a reference number straight away.</p></div></li>
+        <li><span class="step-n">2</span><div><strong>Confirmed</strong><p>A member of staff reviews it and locks in the day.</p></div></li>
+        <li><span class="step-n">3</span><div><strong>Completed</strong><p>After the visit we record what was done for your pet.</p></div></li>
+      </ol>
+    </div>
+
+    <section id="book" class="ticket" aria-labelledby="book-title">
+      <div class="ticket-head">
+        <h2 id="book-title"><span class="public-only">Book a visit</span><span class="staff-only">New booking</span></h2>
+        <p>Takes about a minute. No account needed.</p>
+      </div>
+      <form id="create" class="ticket-body">
+        <fieldset class="choice">
+          <legend>Service</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="service" value="Grooming" checked><span><b>Grooming</b><small>Bath, trim, nails</small></span></label>
+            <label class="tile"><input type="radio" name="service" value="Vet Checkup"><span><b>Vet checkup</b><small>Health check, vaccines</small></span></label>
+            <label class="tile"><input type="radio" name="service" value="Boarding"><span><b>Boarding</b><small>Overnight stays</small></span></label>
+            <label class="tile"><input type="radio" name="service" value="Training"><span><b>Training</b><small>One-to-one sessions</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Pet type</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="petType" value="Dog" checked><span>Dog</span></label>
+            <label class="chip"><input type="radio" name="petType" value="Cat"><span>Cat</span></label>
+            <label class="chip"><input type="radio" name="petType" value="Bird"><span>Bird</span></label>
+            <label class="chip"><input type="radio" name="petType" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <label>Pet name <input name="pet" required minlength="2" maxlength="60" autocomplete="off" placeholder="e.g. Max"></label>
+          <label>Your name <input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+        </div>
+        <div class="row">
+          <label>Email <input name="email" type="email" required maxlength="100" autocomplete="email"></label>
+          <label>Preferred date <input name="date" type="date" required></label>
+        </div>
+        <label>Anything we should know? <span class="opt">Optional</span>
+          <textarea name="notes" maxlength="500" rows="3" placeholder="Allergies, temperament, special requests"></textarea>
+        </label>
+        <button class="btn btn-accent btn-block">Request booking</button>
+        <p class="fine">We only use your email to confirm this booking.</p>
+      </form>
+    </section>
+  </section>
+
+  <section id="services" class="services public-only" aria-labelledby="services-title">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2 id="services-title">Four services, one careful team.</h2>
+    </div>
+    <ol class="service-grid">
+      <li><span class="num">01</span><h3>Grooming</h3><p>Bath, brush-out, trim, nail clipping and ear cleaning, at a pace your pet is comfortable with.</p></li>
+      <li><span class="num">02</span><h3>Vet checkup</h3><p>Routine health checks and vaccinations, with notes kept on file for the next visit.</p></li>
+      <li><span class="num">03</span><h3>Boarding</h3><p>Overnight stays when you’re away. Fed on their usual routine, walked and checked on.</p></li>
+      <li><span class="num">04</span><h3>Training</h3><p>One-to-one sessions for puppies and older pets, from recall to lead manners.</p></li>
+    </ol>
+  </section>
+
+  <section id="how" class="how public-only" aria-labelledby="how-title">
+    <h2 id="how-title">Every booking is read by a person, not a queue.</h2>
+    <p>Requests arrive as <strong>Pending</strong>. Staff confirm the date, and mark the visit <strong>Completed</strong> only once a written service note is added, so you always know what was done.</p>
+  </section>
+
+  <section id="staff" class="staff-card" aria-labelledby="staff-title">
+    <div>
+      <p class="eyebrow">For the team</p>
+      <h2 id="staff-title">Staff access</h2>
+      <p id="staff-status">Not logged in. Staff can confirm and complete bookings.</p>
+    </div>
+    <form id="login" class="login">
+      <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn btn-paper">Sign in</button>
+    </form>
+    <button id="logout" class="btn btn-paper" hidden>Sign out</button>
+  </section>
+</main>
+
+<footer class="site-foot public-only">
+  <div class="wrap foot-row">
+    <span>PetCareHub</span>
+    <span>Grooming · Vet checkups · Boarding · Training</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">
+  <p id="message" role="status" aria-live="polite"></p>
+  <button id="dismiss" type="button" class="toast-close" aria-label="Dismiss message">×</button>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
